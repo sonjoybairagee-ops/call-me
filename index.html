@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseDrop USA — Aurora Live Stage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Aurora Background Glows -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-left"></div>
+    <div class="aurora-blob aurora-right"></div>
+    <div class="aurora-blob aurora-center"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Navigation & Live Ticker -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff4d8d" />
+                <stop offset="100%" stop-color="#7c3aed" />
+              </linearGradient>
+            </defs>
+            <path d="M12 2C9.5 6.2 6 9.3 6 13.5C6 16.8 8.7 19.5 12 19.5C15.3 19.5 18 16.8 18 13.5C18 9.3 14.5 6.2 12 2Z" fill="url(#logoGrad)" />
+            <circle cx="12" cy="14" r="2.6" fill="#fff" fill-opacity="0.9" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-name">PulseDrop</span>
+            <span class="badge-usa">USA</span>
+          </div>
+          <div class="live-counter">
+            <span class="dot-green pulse"></span>
+            <span id="liveSinglesCount">2,323</span> US Singles Live
+          </div>
+        </div>
+      </div>
+
+      <div class="live-sms-ticker" role="status" aria-live="polite">
+        <span class="badge-live-sms">LIVE<br />SMS</span>
+        <span class="ticker-text" id="tickerText">
+          <strong>Brooklyn • New York, NY:</strong> "Opened a private HD cam room..."
+        </span>
+      </div>
+    </header>
+
+    <!-- Unique: Live Active Stage Strip + Tonight's Vibe Switcher -->
+    <section class="vibe-stage-bar" aria-label="Live Stage & Vibe Mode">
+      <div class="live-avatars-wrap">
+        <span class="strip-label">ON STAGE NOW</span>
+        <div class="live-avatars" id="liveAvatars"></div>
+      </div>
+
+      <div class="vibe-switcher" role="group" aria-label="Tonight's Vibe Theme">
+        <span class="strip-label">VIBE:</span>
+        <button class="vibe-chip active" data-vibe="night" type="button">🌙 Late Night</button>
+        <button class="vibe-chip" data-vibe="chill" type="button">🌊 Ocean Chill</button>
+        <button class="vibe-chip" data-vibe="music" type="button">🎧 Vinyl &amp; Neon</button>
+        <button class="vibe-chip" data-vibe="spark" type="button">🔥 Sunset Gold</button>
+      </div>
+    </section>
+
+    <!-- Filter & Matches Bar -->
+    <section class="filter-bar" aria-label="Discovery Filters">
+      <div class="filter-left">
+        <div class="select-wrap">
+          <span class="select-icon">📍</span>
+          <select id="regionSelect" aria-label="Select US Region">
+            <option value="all">All USA</option>
+            <option value="Los Angeles, CA">Los Angeles, CA</option>
+            <option value="New York, NY">New York, NY</option>
+            <option value="Miami, FL">Miami, FL</option>
+            <option value="Austin, TX">Austin, TX</option>
+          </select>
+        </div>
+
+        <div class="segmented-control" role="tablist" aria-label="Gender preference">
+          <button class="seg-btn active" data-gender="women" role="tab" aria-selected="true">Women</button>
+          <button class="seg-btn" data-gender="men" role="tab" aria-selected="false">Men</button>
+          <button class="seg-btn" data-gender="everyone" role="tab" aria-selected="false">Everyone</button>
+        </div>
+      </div>
+
+      <div class="filter-right-group">
+        <div class="streak-pill" id="streakPill" title="Daily Streak & Available Super Sparks">
+          <span>🔥 <strong id="streakDays">3</strong>d</span>
+          <span class="streak-divider">•</span>
+          <span>⚡ <strong id="sparkBalance">5</strong> Sparks</span>
+        </div>
+
+        <button class="matches-pill" id="matchesBtn" type="button">
+          <span class="heart-icon">💗</span>
+          <span>Matches</span>
+          <span class="matches-count" id="matchesCount">3</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Stage: Profile Card + Action Console -->
+    <main class="main-stage">
+      <!-- Left: 3D Tilt & Spotlight Profile Card -->
+      <article class="profile-card" id="profileCard">
+        <div class="profile-spotlight" aria-hidden="true"></div>
+        <div class="profile-media">
+          <img
+            id="profileImage"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80"
+            alt="Madison, 24"
+          />
+          <div class="profile-fallback" id="profileFallback">M</div>
+          <div class="profile-gradient"></div>
+
+          <div class="profile-top-badges">
+            <span class="pill-online">
+              <span class="dot-green"></span>
+              <span id="profileOnline">Online • 1.8 mi</span>
+            </span>
+            <div class="top-right-badges">
+              <button class="pill-save" id="saveProfileBtn" type="button" title="Save for later" aria-label="Save profile">🔖</button>
+              <button class="pill-match" id="matchBreakdownBtn" type="button" title="Click for Vibe Match Breakdown">
+                <span>⚡</span>
+                <span id="profileMatch">98% Match</span>
+                <span class="pill-caret">▾</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unique: Expandable Vibe Compatibility Breakdown -->
+          <div class="match-breakdown" id="matchBreakdown" hidden>
+            <div class="breakdown-row">
+              <span>Music &amp; Energy</span>
+              <div class="bar-track"><div class="bar-fill" id="barMusic" style="width: 98%"></div></div>
+              <strong id="valMusic">98%</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Night Owl Sync</span>
+              <div class="bar-track"><div class="bar-fill" id="barNight" style="width: 95%"></div></div>
+              <strong id="valNight">95%</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Spontaneity</span>
+              <div class="bar-track"><div class="bar-fill" id="barSpont" style="width: 99%"></div></div>
+              <strong id="valSpont">99%</strong>
+            </div>
+          </div>
+
+          <div class="profile-info">
+            <div class="fomo-line" id="fomoLine">👀 4 viewing now • 3 sparked in 5m</div>
+            <div class="profile-name-row">
+              <h1 id="profileName">Madison, 24</h1>
+              <span class="verified-badge" title="Verified US Member">✓</span>
+            </div>
+            <p class="profile-location" id="profileLocation">📍 Los Angeles, CA • Nursing &amp; Fitness</p>
+            <p class="profile-bio" id="profileBio">
+              "Iced vanilla latte addict ☕ Looking for someone spontaneous for street tacos or a late-night PCH drive tonight ✨"
+            </p>
+            <!-- Interactive Quick Poll -->
+            <div class="quick-poll" id="quickPoll">
+              <span class="poll-question" id="pollQuestion">Tonight's vibe?</span>
+              <div class="poll-options" id="pollOptions"></div>
+            </div>
+            <div class="profile-tags" id="profileTags">
+              <span class="tag-pill">🌮 Street Tacos</span>
+              <span class="tag-pill">🚗 Night Drives</span>
+              <span class="tag-pill">🧘 Pilates</span>
+              <span class="tag-pill">🌊 Malibu</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right: Voice Note + Action Grid -->
+      <section class="action-console" aria-label="Interaction Controls">
+        <!-- Voice Note Player -->
+        <div class="voice-note-card">
+          <button class="play-btn" id="voicePlayBtn" type="button" aria-label="Play voice note">
+            <span id="voicePlayIcon">▶</span>
+          </button>
+          <div class="voice-meta">
+            <div class="voice-label-row">
+              <span class="voice-label">VOICE NOTE</span>
+              <span class="voice-duration" id="voiceTimer">0:14</span>
+              <span class="audio-synth-tag">SYNTH PREVIEW</span>
+            </div>
+            <p class="voice-quote" id="voiceQuote">"Hey cutie, tap play to hear my vibe tonight..."</p>
+          </div>
+          <div class="waveform" id="waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Instant Match & Chat -->
+        <div class="console-section">
+          <div class="section-header">
+            <h2>INSTANT MATCH &amp; CHAT</h2>
+            <span class="status-mint">• Fast Reply</span>
+          </div>
+          <div class="tile-grid">
+            <button class="action-tile tile-dark" id="btnPass" type="button">
+              <kbd class="kbd-hint">←</kbd>
+              <span class="tile-icon icon-red">✕</span>
+              <span class="tile-label">Next / Pass</span>
+            </button>
+            <button class="action-tile tile-amber" id="btnSpark" type="button">
+              <kbd class="kbd-hint">↑</kbd>
+              <span class="tile-icon">⚡</span>
+              <span class="tile-label">Super Spark</span>
+            </button>
+            <button class="action-tile tile-indigo" id="btnChat" type="button">
+              <kbd class="kbd-hint">C</kbd>
+              <span class="tile-icon">💬</span>
+              <span class="tile-label">Instant Chat</span>
+            </button>
+            <button class="action-tile tile-rose" id="btnMatch" type="button">
+              <kbd class="kbd-hint">→</kbd>
+              <span class="tile-icon">💖</span>
+              <span class="tile-label">Match &amp; Date</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Voice, Cam & Vault -->
+        <div class="console-section">
+          <div class="section-header">
+            <h2>LIVE VOICE, CAM &amp; VAULT</h2>
+            <span class="status-cyan">1080p Ready</span>
+          </div>
+          <div class="tile-grid">
+            <button class="action-tile tile-glass tile-audio" data-modal="audio" type="button">
+              <span class="tile-icon icon-circle-green">📞</span>
+              <span class="tile-label">Audio Call</span>
+            </button>
+            <button class="action-tile tile-glass" data-modal="video" type="button">
+              <span class="tile-badge badge-cyan">HD</span>
+              <span class="tile-icon icon-circle-cyan">📹</span>
+              <span class="tile-label">Video Call</span>
+            </button>
+            <button class="action-tile tile-glass" data-modal="rooms" type="button">
+              <span class="tile-badge badge-pink">LIVE</span>
+              <span class="tile-icon icon-circle-purple">👥</span>
+              <span class="tile-label">Chat Rooms</span>
+            </button>
+            <button class="action-tile tile-glass" data-modal="vault" type="button">
+              <span class="tile-badge badge-gold">VIP</span>
+              <span class="tile-icon icon-circle-gold">🔓</span>
+              <span class="tile-label">Private Vault</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Flash Speed-Match Banner -->
+        <div class="flash-match-bar">
+          <div class="flash-info">
+            <span class="flash-badge">⚡ FLASH SPEED-MATCH</span>
+            <span class="flash-sub">60s live video roulette • <strong id="flashTimer">04:32</strong></span>
+          </div>
+          <button class="flash-join-btn" id="flashJoinBtn" type="button">Join Queue</button>
+        </div>
+
+        <!-- Trust Footer -->
+        <div class="trust-bar">
+          <span><span class="dot-pink"></span> 100% US Verified</span>
+          <span><span class="dot-blue"></span> Real-Time SMS Alerts</span>
+          <span><span class="star-gold">★</span> 4.9/5 Rated</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Section: Real-Time Member Reviews -->
+    <section class="reviews-panel" aria-label="Real-Time Member Reviews">
+      <div class="reviews-header">
+        <div>
+          <div class="reviews-kicker">
+            <span class="badge-live-reviews">LIVE REVIEWS</span>
+            <span class="stars-gold">★★★★★</span>
+            <span class="reviews-score">4.9 / 5 from 14,800+ US Members</span>
+          </div>
+          <h2>Real-Time Member Reviews Across the USA</h2>
+        </div>
+        <button class="cta-live-room" id="btnJoinRoom" type="button">
+          ⚡ Join Live Room Now →
+        </button>
+      </div>
+
+      <!-- Featured Review -->
+      <div class="featured-review">
+        <div class="featured-review-left">
+          <div class="review-avatar">HK</div>
+          <div>
+            <div class="reviewer-meta">
+              <strong>Hannah K. • Los Angeles, CA</strong>
+              <span class="badge-verified-match">Verified Match</span>
+            </div>
+            <p>"Super fast UI, real local energy, and the instant chat &amp; voice notes feel super lively."</p>
+          </div>
+        </div>
+        <div class="featured-review-right">
+          <span class="just-now">Just now</span>
+          <span class="stars-gold">★★★★★</span>
+        </div>
+      </div>
+
+      <!-- 3-Column Reviews -->
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-card-top">
+            <span class="stars-gold">★★★★★</span>
+            <span class="time-ago">2m ago</span>
+          </div>
+          <p>"Matched in under 2 minutes and jumped straight into a live video chat tonight!"</p>
+        </article>
+        <article class="review-card">
+          <div class="review-card-top">
+            <span class="stars-gold">★★★★★</span>
+            <span class="time-ago">5m ago</span>
+          </div>
+          <p>"Super fast UI, real local energy, and the instant chat &amp; voice notes feel super lively."</p>
+        </article>
+        <article class="review-card">
+          <div class="review-card-top">
+            <span class="stars-gold">★★★★★</span>
+            <span class="time-ago">9m ago</span>
+          </div>
+          <p>"Best night out discovery stage I have tried—clicked into a live room right away."</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Match Toast -->
+  <aside class="match-toast" id="matchToast" aria-live="polite">
+    <button class="toast-close" id="toastClose" type="button" aria-label="Dismiss notification">×</button>
+    <div class="toast-avatar">C</div>
+    <div class="toast-body">
+      <div class="toast-top">
+        <span class="badge-new-match">NEW MATCH</span>
+        <strong id="toastName">Chloe • Miami, FL</strong>
+      </div>
+      <p id="toastMessage">"Just super-sparked your profile! Come say hi 😊"</p>
+    </div>
+  </aside>
+
+  <!-- Interactive Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Instant Chat</h3>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
